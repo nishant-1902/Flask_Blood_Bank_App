@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Blood Requests</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff0f0;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #b30000;
+            margin-bottom: 20px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(179,0,0,0.25);
+            border: 1px solid #e0b4b4;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 900px; /* ensures responsiveness */
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+            border-right: 1px solid #ddd;
+        }
+
+        th:last-child, td:last-child {
+            border-right: none;
+        }
+
+        th {
+            background-color: #b30000;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            border-bottom: 2px solid #800000;
+        }
+
+        tr {
+            transition: all 0.3s ease;
+        }
+
+        /* Row hover effect */
+        tr:hover {
+            background: linear-gradient(90deg, #ffe6e6 0%, #ffd6d6 100%);
+            transform: scale(1.02);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        /* Status styling */
+        td.status {
+            font-weight: bold;
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        td.status.Pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        td.status.Approved {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        td.status.Rejected {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        /* Hover effect on status */
+        td.status:hover {
+            transform: scale(1.1);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+
+        a {
+            text-decoration: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-weight: bold;
+            margin: 0 2px;
+            transition: all 0.3s ease;
+        }
+
+        a.approve {
+            background-color: #4CAF50;
+            color: white;
+            border: 1px solid #4CAF50;
+        }
+
+        a.approve:hover {
+            background-color: white;
+            color: #4CAF50;
+            border: 1px solid #4CAF50;
+            transform: translateY(-2px) scale(1.05);
+        }
+
+        a.reject {
+            background-color: #f44336;
+            color: white;
+            border: 1px solid #f44336;
+        }
+
+        a.reject:hover {
+            background-color: white;
+            color: #f44336;
+            border: 1px solid #f44336;
+            transform: translateY(-2px) scale(1.05);
+        }
+
+        /* Responsive */
+        @media screen and (max-width: 768px) {
+            th, td {
+                padding: 10px 8px;
+            }
+            table {
+                min-width: 700px;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            table {
+                min-width: 600px;
+            }
+            td, th {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<h2>Manage Blood Requests</h2>
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Patient</th>
+                <th>Age</th>
+                <th>Blood Group</th>
+                <th>Units</th>
+                <th>Hospital</th>
+                <th>Reason</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for r in requests %}
+            <tr>
+                <td>{{ r.id }}</td>
+                <td>{{ r.patient_name }}</td>
+                <td>{{ r.patient_age }}</td>
+                <td>{{ r.blood_group }}</td>
+                <td>{{ r.units_required }}</td>
+                <td>{{ r.hospital_name }}</td>
+                <td>{{ r.reason }}</td>
+                <td class="status {{ r.status }}">{{ r.status }}</td>
+                <td>{{ r.request_date }}</td>
+                <td>
+                    <a href="/approve-request/{{ r.id }}" class="approve">Approve</a>
+                    <a href="/reject-request/{{ r.id }}" class="reject">Reject</a>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>

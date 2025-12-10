@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Blood Requests</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #fff0f0;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h2 {
+            color: #b71c1c;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        th {
+            background: #b71c1c;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background: #ffe5e5;
+        }
+
+        .status {
+            padding: 6px 10px;
+            border-radius: 5px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .Pending { background: #f57c00; }   /* Orange */
+        .Approved { background: #2e7d32; }  /* Green */
+        .Rejected { background: #c62828; }  /* Dark Red */
+    </style>
+</head>
+<body>
+
+<h2>My Blood Requests</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Blood Group</th>
+            <th>Units</th>
+            <th>Date</th>
+            <th>Reason</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for r in requests %}
+        <tr>
+            <td>{{ r.id }}</td>
+            <td>{{ r.blood_group }}</td>
+            <td>{{ r.units }}</td>
+            <td>{{ r.request_date }}</td>
+            <td>{{r.reason}}</td>
+            <td>
+                <span class="status {{ r.status }}">{{ r.status }}</span>
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+</body>
+</html>

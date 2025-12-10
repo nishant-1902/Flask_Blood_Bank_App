@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Blood Stock</title>
+
+    <style>
+        body {
+            font-family: "Segoe UI", sans-serif;
+            background: #fef2f2;
+            padding: 30px;
+            margin: 0;
+        }
+
+        h2 {
+            text-align: center;
+            color: #b30000;
+            margin-bottom: 25px;
+            font-size: 38px;
+            letter-spacing: 1px;
+            font-weight: 800;
+        }
+
+        /* CARD */
+        .card {
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.1);
+            border: 2px solid #e4b3b3;
+        }
+
+        /* TOP FORM BAR */
+        .toolbar {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        input, select {
+            padding: 12px;
+            border-radius: 8px;
+            border: 2px solid #b30000;
+            min-width: 180px;
+            background: #fff7f7;
+            font-size: 15px;
+            transition: 0.2s ease;
+        }
+
+        input:focus, select:focus {
+            border-color: #ff0000;
+            box-shadow: 0 0 8px rgba(255,0,0,0.3);
+            background: white;
+        }
+
+        /* MAIN BUTTONS */
+        button, a.btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            background: #b30000;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        button:hover, a.btn:hover {
+            background: white;
+            color: #b30000;
+            border: 2px solid #b30000;
+        }
+
+        /* TABLE */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background: #ffffff;
+            border: 2.5px solid #b30000;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th {
+            background: #b30000;
+            color: white;
+            padding: 14px;
+            font-size: 16px;
+            border-right: 2px solid #a10000;
+        }
+
+        td {
+            padding: 14px;
+            border: 1.7px solid #e0b3b3;
+            text-align: center;
+            font-size: 15px;
+        }
+
+        tr:hover {
+            background: #fff2f2;
+            transition: 0.25s ease;
+        }
+
+        /* BLOOD LABEL */
+        .blood-badge {
+            padding: 7px 16px;
+            border-radius: 25px;
+            color: white;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 14px;
+            display: inline-block;
+        }
+
+        .blood-Aplus { background: #d32f2f; }
+        .blood-Aminus { background: #880e4f; }
+        .blood-Bplus { background: #c62828; }
+        .blood-Bminus { background: #ad1457; }
+        .blood-Oplus { background: #e53935; }
+        .blood-Ominus { background: #8e0000; }
+        .blood-ABplus { background: #b71c1c; }
+        .blood-ABminus { background: #d81b60; }
+
+        /* DELETE BUTTON */
+        .btn-danger {
+            background: #8e0000;
+        }
+        .btn-danger:hover {
+            background: white;
+            color: #8e0000;
+            border: 2px solid #8e0000;
+        }
+
+        /* Responsive */
+        @media(max-width: 768px) {
+            .toolbar {
+                flex-direction: column;
+            }
+            input, select, button, a.btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<h2>Manage Blood Stock</h2>
+
+<div class="card">
+
+    <!-- SEARCH & FILTER -->
+    <form method="GET" class="toolbar">
+        <input type="text" name="search" placeholder="Search Blood Group..." value="{{ search }}">
+        
+        <select name="filter">
+            <option value="">Filter Blood Group</option>
+            {% for bg in ['A+','A-','B+','B-','O+','O-','AB+','AB-'] %}
+            <option value="{{ bg }}" {% if filter_bg==bg %}selected{% endif %}>{{ bg }}</option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Apply</button>
+        <a href="{{ url_for('export_stock_pdf') }}" class="btn">Export PDF</a>
+    </form>
+
+    <!-- ADD NEW STOCK -->
+    <h3>Add New Stock</h3>
+    <form method="POST" class="toolbar">
+        <select name="blood_group" required>
+            <option value="">Select Blood Group</option>
+            {% for bg in ['A+','A-','B+','B-','O+','O-','AB+','AB-'] %}
+            <option>{{ bg }}</option>
+            {% endfor %}
+        </select>
+
+        <input type="number" name="quantity" placeholder="Quantity" required>
+        <button type="submit">Add</button>
+    </form>
+
+    <!-- STOCK TABLE -->
+    <table>
+        <thead>
+            <tr>
+                <th>Blood Group</th>
+                <th>Quantity</th>
+                <th>Update</th>
+                <th>Delete</th>
+            </tr>
+        </thead>
+
+        <tbody>
+        {% for s in stock %}
+            <tr>
+                <td>
+                    <span class="blood-badge blood-{{ s.blood_group|replace('+','plus')|replace('-','minus') }}">
+                        {{ s.blood_group }}
+                    </span>
+                </td>
+                
+                <!-- Edit Quantity -->
+                <td>
+                    <form action="{{ url_for('edit_stock', id=s.id) }}" method="POST">
+                        <input type="number" name="quantity" value="{{ s.quantity }}" required style="width:80px; padding:8px; border:2px solid #b30000; border-radius:8px;">
+                </td>
+
+                <td>
+                        <button class="btn">Save</button>
+                    </form>
+                </td>
+
+                <!-- Delete -->
+                <td style="text-align:center;">
+                <form action="{{ url_for('delete_stock', id=s.id) }}" method="GET" style="display:inline;">
+                <button class="btn-danger" onclick="return confirm('Delete this stock?')">Delete</button>
+                </form>
+                </td>
+
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+</body>
+</html>

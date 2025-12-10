@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Request Blood</title>
+    <style>
+        body {
+            background: #fff0f0;
+            font-family: Arial;
+            padding: 30px;
+        }
+
+        .form-box {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            width: 450px;
+            margin: auto;
+            border: 2px solid #b30000;
+            box-shadow: 0 4px 15px rgba(179,0,0,0.2);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border: 2px solid #b30000;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #b30000;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: white;
+            color: #b30000;
+            border: 2px solid #b30000;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2 style="text-align:center; color:#b30000;">Blood Request Form</h2>
+
+<div class="form-box">
+
+<form action="/request-blood" method="POST" >
+
+    <label>Patient Name</label>
+    <input type="text" name="patient_name" required>
+
+    <label>Age</label>
+    <input type="number" name="age" required>
+
+    <label>Blood Group</label>
+    <select name="blood_group" required>
+        <option value="">Select Blood Group</option>
+        {% for bg in ['A+','A-','B+','B-','O+','O-','AB+','AB-'] %}
+        <option>{{ bg }}</option>
+        {% endfor %}
+    </select>
+
+    <label>Units Required</label>
+    <input type="number" name="units" required>
+
+    <label>Hospital Name</label>
+    <input type="text" name="hospital" required>
+
+    <label>Reason</label>
+    <textarea name="reason" rows="3"></textarea>
+
+    <button type="submit">Submit Request</button>
+</form>
+
+</div>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
